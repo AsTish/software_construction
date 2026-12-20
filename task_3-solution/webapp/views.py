@@ -10,7 +10,7 @@ from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 from conversion.archive import MAX_UPLOAD
 from conversion.model import PackageError
@@ -155,6 +155,32 @@ def permissions(request, user_id):
     rows = [{'key': key, 'source': source, 'target': target, 'checked': (source, target) in allowed}
             for key, (source, target) in choices.items()]
     return render(request, 'permissions.html', {'account': account, 'directions': rows})
+
+
+def delete_package_files(files):
+    for storage, name in files:
+        try:
+            storage.delete(name)
+        except OSError:
+            logger.exception('Could not remove deleted user package: %s', name)
+
+
+@admin_only
+@require_http_methods(['GET', 'POST'])
+def delete_user(request, user_id):
+    if user_id == request.user.pk:
+        raise PermissionDenied('Нельзя удалить собственную учетную запись.')
+    account = get_object_or_404(User, pk=user_id)
+    if request.method == 'GET':
+        return render(request, 'delete_user.html', {'account': account})
+    username = account.username
+    with transaction.atomic():
+        packages = UploadedPackage.objects.filter(owner=account)
+        files = [(package.file.storage, package.file.name) for package in packages if package.file.name]
+        account.delete()
+        transaction.on_commit(lambda: delete_package_files(files))
+    messages.success(request, f'Пользователь {username} удален.')
+    return redirect('users')
 
 
 @admin_only

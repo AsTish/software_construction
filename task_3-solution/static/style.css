@@ -223,6 +223,47 @@ button {
     width: 100%;
 }
 
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field input {
+    padding-right: 48px;
+}
+
+.password-field input::-ms-reveal {
+    display: none;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0 3px 3px 0;
+    background: transparent;
+    color: #5c6570;
+}
+
+.password-toggle[hidden], .password-toggle .eye-off-icon,
+.password-toggle.password-visible .eye-icon {
+    display: none;
+}
+
+.password-toggle.password-visible .eye-off-icon {
+    display: block;
+}
+
+.password-toggle:hover {
+    background: #f0f2f5;
+}
+
 .login-panel {
     width: 100%;
     max-width: 420px;
@@ -439,6 +480,29 @@ th {
     margin: 0;
 }
 
+.user-form-field {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.user-actions, .confirm-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.danger-link {
+    color: #932d2d;
+}
+
+.danger-button {
+    background: #9f3535;
+    border-color: #9f3535;
+}
+
 .django-form ul {
     padding-left: 20px;
     overflow-wrap: anywhere;
@@ -643,6 +707,15 @@ input[type="checkbox"] {
     .responsive-table .table-action a {
         display: inline-block;
         margin-top: 4px;
+    }
+
+    .confirm-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .confirm-actions a {
+        text-align: center;
     }
 
     .permission-list .check-row {

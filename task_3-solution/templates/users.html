@@ -7,7 +7,19 @@
     <section class="panel">
         <h2>Создать пользователя</h2>
         <form class="stack form-width django-form" method="post">{% csrf_token %}
-            {{ form.as_p }}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="user-form-field">
+                    {{ field.label_tag }}
+                    {% if field.name == 'password1' or field.name == 'password2' %}
+                        {% include 'password_field.html' with field=field %}
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+                    {{ field.errors }}
+                    {% if field.help_text %}<div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+                </div>
+            {% endfor %}
             <button type="submit">Создать</button>
         </form>
     </section>
@@ -18,7 +30,10 @@
                 <td data-label="Имя пользователя">{{ account.username }}</td>
                 <td data-label="Роль">{% if account.is_staff %}Администратор{% else %}Пользователь{% endif %}</td>
                 <td data-label="Направления">{% if account.is_staff %}Все{% else %}{{ account.conversion_permissions.count }}{% endif %}</td>
-                <td class="table-action">{% if not account.is_staff %}<a href="{% url 'permissions' account.id %}">Настроить права</a>{% endif %}</td>
+                <td class="table-action">{% if not account.is_staff or account.pk != user.pk %}<div class="user-actions">
+                    {% if not account.is_staff %}<a href="{% url 'permissions' account.id %}">Настроить права</a>{% endif %}
+                    {% if account.pk != user.pk %}<a class="danger-link" href="{% url 'delete_user' account.id %}">Удалить</a>{% endif %}
+                </div>{% endif %}</td>
             </tr>{% endfor %}</tbody>
         </table>
     </div>

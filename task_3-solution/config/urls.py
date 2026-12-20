@@ -12,5 +12,6 @@ urlpatterns = [
     path('package/<uuid:uid>/convert/', views.convert, name='convert'),
     path('users/', views.users, name='users'),
     path('users/<int:user_id>/permissions/', views.permissions, name='permissions'),
+    path('users/<int:user_id>/delete/', views.delete_user, name='delete_user'),
     path('plugins/', views.plugins, name='plugins'),
 ]
