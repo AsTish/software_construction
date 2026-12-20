@@ -21,9 +21,9 @@
         <p class="muted small plugin-note">Модули из папки <code>plugins/</code> подключаются автоматически.</p>
     </section>
     <div class="table-wrap">
-        <table>
-            <thead><tr><th>Направление</th><th>Модуль</th><th>Файл</th></tr></thead>
-            <tbody>{% for item in plugins %}<tr><td>{{ item.direction }}</td><td>{{ item.plugin.name }}</td><td><code>{{ item.filename }}</code></td></tr>{% empty %}<tr><td colspan="3">Нет модулей</td></tr>{% endfor %}</tbody>
+        <table class="responsive-table">
+            <thead><tr><th scope="col">Направление</th><th scope="col">Модуль</th><th scope="col">Файл</th></tr></thead>
+            <tbody>{% for item in plugins %}<tr><td data-label="Направление">{{ item.direction }}</td><td data-label="Модуль">{{ item.plugin.name }}</td><td data-label="Файл"><code>{{ item.filename }}</code></td></tr>{% empty %}<tr><td class="table-empty" colspan="3">Нет модулей</td></tr>{% endfor %}</tbody>
         </table>
     </div>
 </div>

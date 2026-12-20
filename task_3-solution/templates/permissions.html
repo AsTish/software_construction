@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% block container_class %}permissions-page{% endblock %}
 {% block content %}
 <div class="heading-row"><h1>Права пользователя {{ account.username }}</h1><a href="{% url 'users' %}">К пользователям</a></div>
 <form method="post" class="panel stack">{% csrf_token %}

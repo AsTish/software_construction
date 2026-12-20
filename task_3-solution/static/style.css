@@ -15,13 +15,25 @@ body {
     line-height: 1.5;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 header {
     background: #fff;
     border-bottom: 1px solid #d9dde3;
 }
 
 .nav {
-    max-width: 1120px;
+    max-width: 1280px;
     min-height: 58px;
     margin: 0 auto;
     padding: 12px 24px;
@@ -49,6 +61,12 @@ header {
 .account {
     margin-left: auto;
     color: #565f6b;
+    min-width: 0;
+}
+
+.account span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
     .account form {
@@ -71,6 +89,7 @@ button.link {
 }
 
 .container {
+    width: 100%;
     max-width: 960px;
     margin: 0 auto;
     padding: 36px 24px 64px;
@@ -81,6 +100,10 @@ h1 {
     letter-spacing: -.02em;
     line-height: 1.25;
     margin: 0 0 14px;
+}
+
+h1, h2, p {
+    overflow-wrap: anywhere;
 }
 
 h2 {
@@ -110,7 +133,16 @@ p {
 }
 
 .form-width {
+    width: 100%;
     max-width: 540px;
+}
+
+.form-page {
+    max-width: 620px;
+}
+
+.permissions-page {
+    max-width: 780px;
 }
 
 .stack {
@@ -118,6 +150,7 @@ p {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+    min-width: 0;
 }
 
     .stack > label:not(.check-row) {
@@ -132,6 +165,7 @@ label {
 input:not([type="checkbox"]), select {
     width: 100%;
     min-width: 0;
+    max-width: 100%;
     color: inherit;
     font: inherit;
     background: #fff;
@@ -142,6 +176,7 @@ input:not([type="checkbox"]), select {
 
 input[type="file"] {
     padding: 6px;
+    overflow: hidden;
 }
 
     input[type="file"]::file-selector-button {
@@ -164,6 +199,8 @@ button {
     padding: 9px 15px;
     border-radius: 4px;
     cursor: pointer;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
     button:hover {
@@ -187,6 +224,7 @@ button {
 }
 
 .login-panel {
+    width: 100%;
     max-width: 420px;
     margin: 20px auto;
     background: #fff;
@@ -203,6 +241,17 @@ button {
     flex-wrap: wrap;
 }
 
+.heading-row > h1, .heading-row > h2 {
+    min-width: 0;
+    flex: 1 1 280px;
+}
+
+.conversion-panel > h2, .conversion-panel > .form-width {
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
+}
+
     .heading-row h1, .heading-row h2 {
         margin-bottom: 10px;
     }
@@ -217,13 +266,14 @@ button {
 
 .details {
     display: grid;
-    grid-template-columns: minmax(140px, 220px) 1fr;
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
     gap: 8px 18px;
     margin: 12px 0 20px;
 }
 
 dt {
     color: #5c6570;
+    overflow-wrap: anywhere;
 }
 
 dd {
@@ -273,11 +323,13 @@ dd {
 
     .row select {
         flex: 1;
+        min-width: 0;
     }
 
 .table-wrap {
     overflow-x: auto;
     margin: 18px 0;
+    min-width: 0;
 }
 
 .management-page {
@@ -290,6 +342,12 @@ dd {
     gap: 20px;
     align-items: start;
     margin-top: 18px;
+}
+
+.management-layout > .panel > h2, .management-layout > .panel > .form-width, .management-layout .plugin-note {
+    width: 100%;
+    max-width: 540px;
+    margin-inline: auto;
 }
 
 .management-layout > .panel, .management-layout > .table-wrap {
@@ -381,6 +439,11 @@ th {
     margin: 0;
 }
 
+.django-form ul {
+    padding-left: 20px;
+    overflow-wrap: anywhere;
+}
+
 .helptext, .helptext ul, .django-form ul {
     display: block;
     color: #5c6570;
@@ -412,15 +475,38 @@ input[type="checkbox"] {
 
 .permission-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
     gap: 12px;
     width: 100%;
     max-width: 680px;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1000px) {
     .management-layout {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .management-page {
+        max-width: 960px;
+    }
+
+    .management-layout > .panel {
+        width: 100%;
+        max-width: 640px;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 860px) {
+    .nav {
+        gap: 12px 18px;
+        justify-content: center;
+    }
+
+    .account {
+        margin-left: 0;
+        flex-basis: 100%;
+        justify-content: center;
     }
 }
 
@@ -430,8 +516,18 @@ input[type="checkbox"] {
         padding: 12px 16px;
     }
 
+    .brand, .nav-links {
+        flex-basis: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        gap: 8px 16px;
+    }
+
     .account {
-        margin-left: 0;
+        gap: 8px 14px;
     }
 
     .container {
@@ -440,6 +536,29 @@ input[type="checkbox"] {
 
     .panel {
         padding: 16px;
+    }
+
+    .login-panel {
+        margin-top: 0;
+        padding: 20px 16px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .heading-row {
+        align-items: flex-start;
+        gap: 6px 10px;
+    }
+
+    .heading-row > h1 {
+        flex-basis: 100%;
+        margin-bottom: 4px;
+    }
+
+    .heading-row > h2 {
+        flex-basis: 160px;
     }
 
     .details {
@@ -454,5 +573,110 @@ input[type="checkbox"] {
     .row {
         align-items: stretch;
         flex-direction: column;
+    }
+
+    .row select {
+        flex: initial;
+    }
+
+    .management-layout {
+        gap: 16px;
+    }
+
+    .management-layout .table-wrap .responsive-table {
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        display: block;
+    }
+
+    .responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .responsive-table tbody {
+        display: grid;
+        gap: 10px;
+    }
+
+    .responsive-table tr {
+        display: grid;
+        gap: 7px;
+        border: 1px solid #d9dde3;
+        border-radius: 5px;
+        padding: 14px;
+        background: #fff;
+    }
+
+    .responsive-table td {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 10px;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+    }
+
+    .users-layout .responsive-table td:first-child {
+        max-width: none;
+    }
+
+    .responsive-table td[data-label]::before {
+        content: attr(data-label);
+        color: #5c6570;
+        font-size: .875rem;
+    }
+
+    .responsive-table td.table-action, .responsive-table td.table-empty {
+        display: block;
+    }
+
+    .responsive-table .table-action:empty {
+        display: none;
+    }
+
+    .responsive-table .table-action a {
+        display: inline-block;
+        margin-top: 4px;
+    }
+
+    .permission-list .check-row {
+        min-height: 32px;
+        align-items: center;
+    }
+
+    .permission-list input[type="checkbox"] {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding-inline: 12px;
+    }
+
+    .nav {
+        padding-inline: 12px;
+    }
+
+    input[type="file"], .plugin-field input[type="file"] {
+        font-size: .8125rem;
+        padding: 5px;
+    }
+
+    input[type="file"]::file-selector-button, .plugin-field input[type="file"]::file-selector-button {
+        font-size: inherit;
+        padding: 5px 6px;
+        margin-right: 5px;
+    }
+
+    .responsive-table td {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
     }
 }

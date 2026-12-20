@@ -10,7 +10,7 @@
     </select><button type="submit" class="secondary">Выбрать</button></div>
 </form>
 {% endif %}
-<section class="panel">
+<section class="panel package-details">
     <div class="heading-row"><h2>{{ problem.title }}</h2><span class="tag">{{ chosen.format }}</span></div>
     <dl class="details">
         <dt>Описание</dt><dd>{{ chosen.descriptor }}</dd>
@@ -28,7 +28,7 @@
         <div class="notice warning"><strong>Проверка завершена с предупреждениями</strong><ul>{% for warning in problem.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>Доступные файлы и описание будут перенесены. Недостающие файлы потребуется подготовить отдельно.</div>
     {% else %}<p class="notice success">Пакет прошел проверку.</p>{% endif %}
 </section>
-<section class="panel">
+<section class="panel conversion-panel">
     <h2>Целевой формат</h2>
     {% if plugins %}
     <form class="stack form-width" method="post" action="{% url 'convert' record.id %}">{% csrf_token %}

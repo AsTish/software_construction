@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
+{% block container_class %}form-page{% endblock %}
 {% block content %}
 <h1>Конвертация пакета</h1>
 <p class="muted">Загрузите ZIP-архив олимпиадной задачи.</p>
-<form class="panel stack form-width" method="post" enctype="multipart/form-data" action="{% url 'upload' %}">{% csrf_token %}
+<form class="panel stack" method="post" enctype="multipart/form-data" action="{% url 'upload' %}">{% csrf_token %}
     <label for="package">Исходный архив</label>
     <input id="package" name="package" type="file" accept=".zip,application/zip" required>
     <span class="muted small">ZIP, до 32 МБ</span>
