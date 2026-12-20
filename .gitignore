@@ -364,5 +364,6 @@ FodyWeavers.xsd
 
 # Ignore directories with 'task' in the name (only directories)
 *task*/
+!/task_3-solution/
 *.zip
 resources/

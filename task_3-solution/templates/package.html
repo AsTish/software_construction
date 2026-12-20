@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading-row"><h1>Конвертация пакета</h1><a href="{% url 'converter' %}">Загрузить другой пакет</a></div>
+<p class="muted">{{ record.original_name }}</p>
+{% if candidates|length > 1 %}
+<form method="get" class="panel select-package">
+    <label for="descriptor">Описание задачи в архиве</label>
+    <div class="row"><select id="descriptor" name="descriptor">
+        {% for candidate in candidates %}<option value="{{ candidate.descriptor }}" {% if candidate.descriptor == chosen.descriptor %}selected{% endif %}>{{ candidate.format }} · {{ candidate.descriptor }} ({{ candidate.problem.inputs_present }}/{{ candidate.problem.tests|length }} тестов)</option>{% endfor %}
+    </select><button type="submit" class="secondary">Выбрать</button></div>
+</form>
+{% endif %}
+<section class="panel">
+    <div class="heading-row"><h2>{{ problem.title }}</h2><span class="tag">{{ chosen.format }}</span></div>
+    <dl class="details">
+        <dt>Описание</dt><dd>{{ chosen.descriptor }}</dd>
+        <dt>Ограничение времени</dt><dd>{{ problem.time_ms }} мс</dd>
+        <dt>Ограничение памяти</dt><dd>{{ problem.memory_bytes|filesizeformat }}</dd>
+        <dt>Тестов в описании</dt><dd>{{ problem.tests|length }}</dd>
+        <dt>Входные файлы</dt><dd>{{ problem.inputs_present }}</dd>
+        <dt>Готовые ответы</dt><dd>{{ problem.answers_present }}</dd>
+        <dt>Группы тестов</dt><dd>{{ problem.groups|length }}</dd>
+        {% if problem.checker %}<dt>Проверяющая программа</dt><dd>{{ problem.checker.path }}</dd>{% elif problem.checker_source %}<dt>Проверяющая программа</dt><dd>{{ problem.checker_source.path }}</dd>{% endif %}
+        {% if problem.interactor %}<dt>Интерактор</dt><dd>{{ problem.interactor.path }}</dd>{% endif %}
+        {% if problem.statement %}<dt>Условие</dt><dd>{{ problem.statement.path }}</dd>{% endif %}
+    </dl>
+    {% if problem.warnings %}
+        <div class="notice warning"><strong>Проверка завершена с предупреждениями</strong><ul>{% for warning in problem.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>Доступные файлы и описание будут перенесены. Недостающие файлы потребуется подготовить отдельно.</div>
+    {% else %}<p class="notice success">Пакет прошел проверку.</p>{% endif %}
+</section>
+<section class="panel">
+    <h2>Целевой формат</h2>
+    {% if plugins %}
+    <form class="stack form-width" method="post" action="{% url 'convert' record.id %}">{% csrf_token %}
+        <input type="hidden" name="descriptor" value="{{ chosen.descriptor }}">
+        <label for="plugin">Доступные направления</label>
+        <select id="plugin" name="plugin" required>{% for item in plugins %}<option value="{{ item.identifier }}">{{ item.direction }} · {{ item.plugin.name }}</option>{% endfor %}</select>
+        <button type="submit">Конвертировать и скачать ZIP</button>
+    </form>
+    {% else %}<p class="muted">У вас нет разрешенных направлений конвертации для этого формата. Обратитесь к администратору.</p>{% endif %}
+</section>
+{% endblock %}

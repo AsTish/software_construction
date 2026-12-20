@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading-row"><h1>Права пользователя {{ account.username }}</h1><a href="{% url 'users' %}">К пользователям</a></div>
+<form method="post" class="panel stack">{% csrf_token %}
+    <p>Выберите разрешенные направления конвертации.</p>
+    <div class="permission-list">
+        {% for item in directions %}<label class="check-row"><input name="directions" type="checkbox" value="{{ item.key }}" {% if item.checked %}checked{% endif %}> {{ item.source }} → {{ item.target }}</label>{% empty %}<span class="muted">Модули не установлены.</span>{% endfor %}
+    </div>
+    <button type="submit">Сохранить права</button>
+</form>
+{% endblock %}

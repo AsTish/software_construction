@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Конвертер пакетов{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header>
+    <nav class="nav" aria-label="Основная навигация">
+        <a class="brand" href="{% url 'converter' %}">Конвертер пакетов</a>
+        {% if user.is_authenticated %}
+        <div class="nav-links">
+            <a href="{% url 'converter' %}">Конвертация</a>
+            {% if user.is_staff %}<a href="{% url 'users' %}">Пользователи</a><a href="{% url 'plugins' %}">Модули</a>{% endif %}
+        </div>
+        <div class="account">
+            <span>{{ user.username }}{% if user.is_staff %} (администратор){% endif %}</span>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link" type="submit">Выйти</button></form>
+        </div>
+        {% endif %}
+    </nav>
+</header>
+<main class="container">
+    {% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
