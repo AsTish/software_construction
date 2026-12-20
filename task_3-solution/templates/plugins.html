@@ -1,20 +1,30 @@
 {% extends 'base.html' %}
 {% block title %}Модули — Конвертер пакетов{% endblock %}
+{% block container_class %}management-page{% endblock %}
 {% block content %}
 <h1>Модули конвертации</h1>
 {% if errors %}<div class="notice error"><strong>Ошибки подключения</strong><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
-<div class="table-wrap"><table>
-    <thead><tr><th>Направление</th><th>Модуль</th><th>Файл</th></tr></thead>
-    <tbody>{% for item in plugins %}<tr><td>{{ item.direction }}</td><td>{{ item.plugin.name }}</td><td><code>{{ item.filename }}</code></td></tr>{% empty %}<tr><td colspan="3">Нет модулей</td></tr>{% endfor %}</tbody>
-</table></div>
-<section class="panel">
-    <h2>Подключить модуль</h2>
-    <form method="post" enctype="multipart/form-data" class="stack form-width">{% csrf_token %}
-        <label for="plugin">Python-файл (.py)</label>
-        <input id="plugin" name="plugin" type="file" accept=".py" required>
-        <label class="check-row"><input type="checkbox" name="trusted" value="yes" required> Я доверяю источнику модуля. Python-код выполняется на сервере.</label>
-        <button type="submit">Установить модуль</button>
-    </form>
-    <p class="muted small">Модули из каталога <code>plugins/</code> также подключаются автоматически.</p>
-</section>
+<div class="management-layout">
+    <section class="panel plugin-panel">
+        <h2>Подключить модуль</h2>
+        <form method="post" enctype="multipart/form-data" class="stack form-width plugin-form">{% csrf_token %}
+            <div class="plugin-field">
+                <label for="plugin">Python-файл (.py)</label>
+                <input id="plugin" name="plugin" type="file" accept=".py" required>
+            </div>
+            <div class="plugin-trust">
+                <label class="check-row"><input type="checkbox" name="trusted" value="yes" aria-describedby="plugin-trust-help" required> <span>Я доверяю этому модулю</span></label>
+                <p class="muted small" id="plugin-trust-help">Код модуля выполняется на сервере.</p>
+            </div>
+            <button type="submit">Установить модуль</button>
+        </form>
+        <p class="muted small plugin-note">Модули из папки <code>plugins/</code> подключаются автоматически.</p>
+    </section>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Направление</th><th>Модуль</th><th>Файл</th></tr></thead>
+            <tbody>{% for item in plugins %}<tr><td>{{ item.direction }}</td><td>{{ item.plugin.name }}</td><td><code>{{ item.filename }}</code></td></tr>{% empty %}<tr><td colspan="3">Нет модулей</td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

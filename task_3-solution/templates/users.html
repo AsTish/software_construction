@@ -1,20 +1,25 @@
 {% extends 'base.html' %}
 {% block title %}Пользователи — Конвертер пакетов{% endblock %}
+{% block container_class %}management-page{% endblock %}
 {% block content %}
 <h1>Пользователи</h1>
-<div class="table-wrap"><table>
-    <thead><tr><th>Имя пользователя</th><th>Роль</th><th>Направления</th><th></th></tr></thead>
-    <tbody>{% for account in accounts %}<tr>
-        <td>{{ account.username }}</td><td>{% if account.is_staff %}Администратор{% else %}Пользователь{% endif %}</td>
-        <td>{% if account.is_staff %}Все{% else %}{{ account.conversion_permissions.count }}{% endif %}</td>
-        <td>{% if not account.is_staff %}<a href="{% url 'permissions' account.id %}">Настроить права</a>{% endif %}</td>
-    </tr>{% endfor %}</tbody>
-</table></div>
-<section class="panel">
-    <h2>Создать пользователя</h2>
-    <form class="stack form-width django-form" method="post">{% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Создать</button>
-    </form>
-</section>
+<div class="management-layout users-layout">
+    <section class="panel">
+        <h2>Создать пользователя</h2>
+        <form class="stack form-width django-form" method="post">{% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Создать</button>
+        </form>
+    </section>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Имя пользователя</th><th>Роль</th><th>Направления</th><th></th></tr></thead>
+            <tbody>{% for account in accounts %}<tr>
+                <td>{{ account.username }}</td><td>{% if account.is_staff %}Администратор{% else %}Пользователь{% endif %}</td>
+                <td>{% if account.is_staff %}Все{% else %}{{ account.conversion_permissions.count }}{% endif %}</td>
+                <td>{% if not account.is_staff %}<a href="{% url 'permissions' account.id %}">Настроить права</a>{% endif %}</td>
+            </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}
