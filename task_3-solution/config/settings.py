@@ -1,10 +1,15 @@
 import os
 import secrets
+import shutil
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / 'data'
 DATA_DIR.mkdir(exist_ok=True)
+database_path = DATA_DIR / 'db.sqlite3'
+database_template = BASE_DIR / 'db.sqlite3'
+if not database_path.exists() and database_template.is_file():
+    shutil.copyfile(database_template, database_path)
 secret_path = DATA_DIR / 'secret.key'
 if not secret_path.exists():
     try:
@@ -40,7 +45,7 @@ TEMPLATES = [{
         'django.contrib.messages.context_processors.messages',
     ]},
 }]
-DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': DATA_DIR / 'db.sqlite3'}}
+DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': database_path}}
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
